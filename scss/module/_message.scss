@@ -14,6 +14,24 @@
     font-size: 15px;
   }
 
+  // プライバシーポリシーの案内
+  .message-privacy {
+    margin-top: 4px;
+    color: var(--color-sub);
+    font-size: 14px;
+
+    a {
+      color: var(--color-main);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: none;
+      }
+    }
+  }
+
   // 縦に並べて、order で並び順を決める
   // （Contact Form 7 はロボット確認をフォームの先頭に入れるので、送信ボタンの上へ移すため）
   .message-form {

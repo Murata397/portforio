@@ -1,0 +1,71 @@
+// 404ページ（ページが見つからないとき）
+
+/*PC時の画面*/
+.not-found {
+  padding: 140px 0 160px;
+  text-align: center;
+
+  .not-found-num {
+    color: var(--color-main);
+    font-family: var(--font-en);
+    font-size: 160px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .not-found-title {
+    margin-top: 32px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .not-found-text {
+    margin-top: 24px;
+    color: var(--color-sub);
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+}
+
+/*SP時の画面*/
+@media screen and (max-width: 767px) {
+  .not-found {
+    padding: 80px 0 100px;
+
+    .not-found-num {
+      font-size: 96px;
+    }
+
+    .not-found-title {
+      margin-top: 24px;
+      font-size: 22px;
+    }
+
+    // 文章は左寄せのほうが読みやすい
+    .not-found-text {
+      text-align: left;
+    }
+
+    // ボタンは縦に並べる
+    .not-found-links {
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .btn {
+      justify-content: center;
+      width: 220px;
+    }
+  }
+}

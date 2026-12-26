@@ -3,6 +3,8 @@
 require_once get_theme_file_path('inc/acf-works.php');
 require_once get_theme_file_path('inc/works-helpers.php');
 require_once get_theme_file_path('inc/import-works.php');
+// プライバシーポリシーのページを作るボタン
+require_once get_theme_file_path('inc/import-privacy.php');
 
 // テーマの基本設定
 function riku_setup() {

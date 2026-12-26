@@ -13,6 +13,10 @@
     <!-- footer -->
     <footer class="l-footer">
       <?php get_template_part('template-parts/sns-links'); ?>
+      <?php // プライバシーポリシーを公開しているときだけ出す ?>
+      <?php if (get_privacy_policy_url()) : ?>
+        <p class="l-footer-link"><a href="<?php echo esc_url(get_privacy_policy_url()); ?>">プライバシーポリシー</a></p>
+      <?php endif; ?>
       <p class="l-footer-copy"><small>&copy; <?php echo esc_html(wp_date('Y')); ?> RIKU MURATA</small></p>
     </footer>
     <?php wp_footer(); ?>

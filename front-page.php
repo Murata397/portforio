@@ -166,6 +166,9 @@ get_header();
           <div class="message-inner">
             <h2 class="section-title">CONTACT</h2>
             <p class="message-lead">お仕事のご依頼・ご相談はこちらからお気軽にどうぞ。</p>
+            <?php if (get_privacy_policy_url()) : ?>
+              <p class="message-privacy">送信の前に<a href="<?php echo esc_url(get_privacy_policy_url()); ?>">プライバシーポリシー</a>をご確認ください。</p>
+            <?php endif; ?>
 
             <!-- フォームは Contact Form 7（管理画面の「お問い合わせ」で、タイトル「お問い合わせ」のフォームを使う） -->
             <?php if (shortcode_exists('contact-form-7')) : ?>

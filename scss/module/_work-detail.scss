@@ -1,35 +1,35 @@
 // 作品の詳細ページ
 
 /*PC時の画面*/
-.work-detail {
-  padding: 56px 0 120px;
+// パンくずリスト（ブログの記事・固定ページでも使うので、.work-detail の外に書く）
+.work-detail-crumb {
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
 
-  // パンくずリスト
-  .work-detail-crumb {
-    color: var(--color-muted);
-    font-size: 12px;
-    letter-spacing: 0.06em;
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-    ol {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+  li + li::before {
+    content: "/";
+    margin-right: 8px;
+  }
 
-    li + li::before {
-      content: "/";
-      margin-right: 8px;
-    }
+  a {
+    transition: color 0.2s;
 
-    a {
-      transition: color 0.2s;
-
-      &:hover,
-      &:focus-visible {
-        color: var(--color-main);
-      }
+    &:hover,
+    &:focus-visible {
+      color: var(--color-main);
     }
   }
+}
+
+.work-detail {
+  padding: 56px 0 120px;
 
   // タイトルまわり
   .work-detail-head {

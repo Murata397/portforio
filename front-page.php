@@ -111,7 +111,7 @@ get_header();
             <li class="skills-item js-reveal">
               <span class="skills-num">04</span>
               <h3 class="skills-title">バナー・サムネイル制作</h3>
-              <p class="skills-text">Canvaで、伝えたいことがひと目で分かる画像を作ります。文字の大きさや色で、見てほしい順番をつけています。</p>
+              <p class="skills-text">FigmaやCanvaで、伝えたいことがひと目で分かる画像を作ります。文字の大きさや色で、見てほしい順番をつけています。</p>
               <p class="skills-example">例：OUTDOOR FESTIVAL バナー・YouTubeサムネイル</p>
             </li>
           </ul>

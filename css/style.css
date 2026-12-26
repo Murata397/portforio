@@ -1682,6 +1682,10 @@ img {
   grid-column: 2;
   text-align: right;
 }
+.post .work-detail-back {
+  margin-top: 64px;
+  text-align: center;
+}
 
 .post-content {
   margin-top: 48px;
@@ -1817,6 +1821,9 @@ img {
   }
   .post .post-nav-next {
     grid-column: auto;
+  }
+  .post .work-detail-back {
+    margin-top: 48px;
   }
   .post-content {
     margin-top: 40px;

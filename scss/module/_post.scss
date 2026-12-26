@@ -101,6 +101,12 @@
     grid-column: 2;
     text-align: right;
   }
+
+  // 記事一覧へ戻る
+  .work-detail-back {
+    margin-top: 64px;
+    text-align: center;
+  }
 }
 
 // 記事の本文（ブロックエディタで書いた中身。destyleで消えた見た目を戻す）
@@ -269,6 +275,10 @@
 
     .post-nav-next {
       grid-column: auto;
+    }
+
+    .work-detail-back {
+      margin-top: 48px;
     }
   }
 

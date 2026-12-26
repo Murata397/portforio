@@ -157,6 +157,29 @@ get_header();
             </span>
             <span class="blog-link-arrow" aria-hidden="true">→</span>
           </a>
+
+          <?php
+          // 最新の記事を3件（記事がなければ何も出さない）
+          $latest_posts = new WP_Query(array(
+            'post_type'           => 'post',
+            'posts_per_page'      => 3,
+            'ignore_sticky_posts' => true,
+            'no_found_rows'       => true,
+          ));
+          ?>
+          <?php if ($latest_posts->have_posts()) : ?>
+          <ul class="blog-latest js-reveal" aria-label="最新の記事">
+            <?php while ($latest_posts->have_posts()) : $latest_posts->the_post(); ?>
+            <li>
+              <a class="blog-latest-link" href="<?php the_permalink(); ?>">
+                <time class="blog-latest-date" datetime="<?php echo esc_attr(get_the_date('Y-m-d')); ?>"><?php echo esc_html(get_the_date('Y.m.d')); ?></time>
+                <span class="blog-latest-title"><?php the_title(); ?></span>
+              </a>
+            </li>
+            <?php endwhile; ?>
+          </ul>
+          <?php wp_reset_postdata(); ?>
+          <?php endif; ?>
         </div>
       </section>
 

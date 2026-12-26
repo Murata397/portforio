@@ -14,6 +14,14 @@
     font-size: 15px;
   }
 
+  // 相談の例（「ご相談内容」の見出しと入力欄の間）
+  .message-example {
+    margin-bottom: 10px;
+    color: var(--color-sub);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
   // プライバシーポリシーの案内
   .message-privacy {
     margin-top: 4px;

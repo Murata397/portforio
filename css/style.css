@@ -1224,6 +1224,12 @@ img {
   color: var(--color-sub);
   font-size: 15px;
 }
+.message .message-example {
+  margin-bottom: 10px;
+  color: var(--color-sub);
+  font-size: 14px;
+  line-height: 1.7;
+}
 .message .message-privacy {
   margin-top: 4px;
   color: var(--color-sub);
@@ -2354,8 +2360,53 @@ img {
           transform: translateX(6px);
 }
 
+.blog-latest {
+  margin-top: 24px;
+}
+.blog-latest li {
+  border-bottom: 1px solid var(--color-border);
+}
+.blog-latest .blog-latest-link {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: baseline;
+      -ms-flex-align: baseline;
+          align-items: baseline;
+  gap: 32px;
+  padding: 20px 8px;
+  -webkit-transition: color 0.2s;
+  transition: color 0.2s;
+}
+.blog-latest .blog-latest-link:hover, .blog-latest .blog-latest-link:focus-visible {
+  color: var(--color-main);
+}
+.blog-latest .blog-latest-date {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  color: var(--color-muted);
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.blog-latest .blog-latest-title {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
 /*SP時の画面*/
 @media screen and (max-width: 767px) {
+  .blog-latest {
+    margin-top: 16px;
+  }
+  .blog-latest .blog-latest-link {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 4px;
+    padding: 16px 4px;
+  }
   .blog-link-section {
     padding: 64px 0 80px;
   }

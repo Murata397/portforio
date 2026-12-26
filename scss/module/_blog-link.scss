@@ -62,8 +62,54 @@
   }
 }
 
+// 最新の記事（日付とタイトルを1行ずつ）
+.blog-latest {
+  margin-top: 24px;
+
+  li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .blog-latest-link {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
+    padding: 20px 8px;
+    transition: color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-main);
+    }
+  }
+
+  .blog-latest-date {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-family: var(--font-en);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .blog-latest-title {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
 /*SP時の画面*/
 @media screen and (max-width: 767px) {
+  // 日付の下にタイトル
+  .blog-latest {
+    margin-top: 16px;
+
+    .blog-latest-link {
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 4px;
+    }
+  }
+
   .blog-link-section {
     padding: 64px 0 80px;
   }

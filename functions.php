@@ -156,6 +156,13 @@ add_filter('excerpt_more', 'riku_excerpt_more');
 // Contact Form 7 が勝手に <p> や <br> を足さないようにする（デザインが崩れるため）
 add_filter('wpcf7_autop_or_not', '__return_false');
 
+// お問い合わせフォームの「ご相談内容」の見出しの下に、相談の例を出す
+function riku_message_example($html) {
+  $example = '<p class="message-example">例：お店のサイトを作りたい、バナーを1枚お願いしたい など</p>';
+  return preg_replace('/(<label[^>]*for="message-body"[^>]*>.*?<\/label>)/s', '$1' . $example, $html, 1);
+}
+add_filter('wpcf7_form_elements', 'riku_message_example');
+
 // カスタム投稿「制作実績（works）」
 function riku_register_works() {
   register_post_type('works', array(

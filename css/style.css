@@ -880,6 +880,14 @@ img {
 .works .works-links-sub {
   margin-top: 12px;
 }
+.works .works-more {
+  margin-top: 120px;
+  text-align: center;
+}
+.works .works-more .btn {
+  padding: 16px 32px;
+  font-size: 15px;
+}
 
 /*TB時の画面*/
 @media screen and (max-width: 1023px) {
@@ -919,6 +927,106 @@ img {
   }
   .works .works-title {
     font-size: 22px;
+  }
+  .works .works-more {
+    margin-top: 64px;
+  }
+}
+/*PC時の画面*/
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 32px;
+}
+
+.work-card .work-card-link {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  -webkit-transition: border-color 0.2s, -webkit-transform 0.2s;
+  transition: border-color 0.2s, -webkit-transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, transform 0.2s, -webkit-transform 0.2s;
+}
+.work-card .work-card-link:hover, .work-card .work-card-link:focus-visible {
+  border-color: var(--color-main);
+  -webkit-transform: translateY(-4px);
+          transform: translateY(-4px);
+}
+.work-card .work-card-visual {
+  padding: 28px 28px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-2);
+}
+.work-card .mockup {
+  padding-bottom: 24px;
+}
+.work-card .mockup-sp {
+  border-width: 4px;
+  border-radius: 16px;
+}
+.work-card .works-image {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.work-card .works-image img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.work-card .work-card-body {
+  padding: 24px 24px 28px;
+}
+.work-card .work-card-num {
+  color: var(--color-muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.work-card .work-card-category {
+  margin-top: 6px;
+  color: var(--color-main);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.work-card .work-card-category span {
+  margin: 0 8px;
+  color: var(--color-muted);
+}
+.work-card .work-card-title {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.work-card .work-card-text {
+  margin-top: 10px;
+  color: var(--color-sub);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/*SP時の画面*/
+@media screen and (max-width: 767px) {
+  .work-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .work-card .work-card-visual {
+    padding: 20px 20px 16px;
+  }
+  .work-card .mockup-sp {
+    border-radius: 12px;
+  }
+  .work-card .work-card-body {
+    padding: 20px 20px 24px;
+  }
+  .work-card .work-card-title {
+    font-size: 18px;
   }
 }
 /*PC時の画面*/

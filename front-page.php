@@ -29,10 +29,10 @@ get_header();
           </div>
 
           <?php
-          // 制作実績を「順序」の小さい順に全部取り出す
+          // 代表作として、「順序」の小さい順に3件だけ取り出す（全部は /works/ で見せる）
           $works = new WP_Query(array(
             'post_type'      => 'works',
-            'posts_per_page' => -1,
+            'posts_per_page' => 3,
             'orderby'        => array('menu_order' => 'ASC', 'date' => 'ASC'),
           ));
           ?>
@@ -44,7 +44,7 @@ get_header();
                 <?php get_template_part('template-parts/works-visual', null, array('lazy' => true)); ?>
               </div>
               <div class="works-body js-reveal">
-                <p class="works-num"><?php echo esc_html(riku_field('num')); ?></p>
+                <p class="works-num"><?php echo esc_html(riku_work_num()); ?></p>
                 <p class="works-category"><?php riku_category(); ?></p>
                 <h3 class="works-title"><?php echo esc_html(riku_field('short_title') ?: get_the_title()); ?></h3>
                 <p class="works-text"><?php echo esc_html(riku_field('summary')); ?></p>
@@ -73,6 +73,10 @@ get_header();
             </li>
             <?php endwhile; ?>
           </ul>
+          <!-- 一覧ページへ -->
+          <div class="works-more js-reveal">
+            <a class="btn btn-fill" href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">制作物をすべて見る</a>
+          </div>
           <?php wp_reset_postdata(); ?>
           <?php endif; ?>
         </div>
@@ -90,7 +94,7 @@ get_header();
               <span class="skills-num">01</span>
               <h3 class="skills-title">WordPressサイト制作</h3>
               <p class="skills-text">オリジナルテーマも既存テーマも使えます。カスタム投稿やACFで、あとから文章や画像を更新しやすい作りにしています。</p>
-              <p class="skills-example">例：さわやか歯科クリニック・Cafe Harmonie・このサイト</p>
+              <p class="skills-example">例：ゴッツモータース・さわやか歯科クリニック・Cafe Harmonie・このサイト</p>
             </li>
             <li class="skills-item js-reveal">
               <span class="skills-num">02</span>

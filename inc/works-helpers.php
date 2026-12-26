@@ -10,6 +10,23 @@ function riku_field($name, $post_id = null) {
   return $value ? $value : '';
 }
 
+// 作品の番号（NO.01 など）。「順序」の並びから自動でつける
+function riku_work_num($post_id = null) {
+  // 1ページで何回も呼ぶので、並びを調べるのは最初の1回だけ
+  static $ids = null;
+  if ($ids === null) {
+    $ids = get_posts(array(
+      'post_type'   => 'works',
+      'post_status' => 'publish',
+      'numberposts' => -1,
+      'orderby'     => array('menu_order' => 'ASC', 'date' => 'ASC'),
+      'fields'      => 'ids',
+    ));
+  }
+  $index = array_search($post_id ?: get_the_ID(), $ids);
+  return $index === false ? '' : sprintf('NO.%02d', $index + 1);
+}
+
 // 複数行の入力を1行ずつの配列にする（空の行は捨てる）
 function riku_lines($text) {
   return array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));

@@ -9,14 +9,14 @@ get_header();
           <nav class="work-detail-crumb" aria-label="パンくずリスト">
             <ol>
               <li><a href="<?php echo esc_url(home_url('/')); ?>">HOME</a></li>
-              <li><a href="<?php echo esc_url(home_url('/#works')); ?>">WORKS</a></li>
+              <li><a href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">WORKS</a></li>
               <li aria-current="page"><?php the_title(); ?></li>
             </ol>
           </nav>
 
           <!-- タイトルまわり -->
           <div class="work-detail-head">
-            <p class="work-detail-num"><?php echo esc_html(riku_field('num')); ?></p>
+            <p class="work-detail-num"><?php echo esc_html(riku_work_num()); ?></p>
             <p class="work-detail-category"><?php riku_category(); ?></p>
             <h1 class="work-detail-title"><?php the_title(); ?></h1>
             <?php if (riku_field('lead')) : ?>
@@ -91,7 +91,7 @@ get_header();
 
           <!-- 一覧へ戻る -->
           <div class="work-detail-back">
-            <a class="btn btn-back" href="<?php echo esc_url(home_url('/#works')); ?>">作品一覧へ戻る</a>
+            <a class="btn btn-back" href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">作品一覧へ戻る</a>
           </div>
         </div>
       </article>

@@ -3,7 +3,6 @@
 $sns = array(
   'Instagram' => 'https://www.instagram.com/mrtbpcompany/',
   'Threads'   => 'https://www.threads.com/@mrtbpcompany',
-  'Facebook'  => 'https://www.facebook.com/mrtbpcompany/',
 );
 ?>
 <ul class="sns-links">

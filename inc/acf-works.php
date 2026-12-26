@@ -23,7 +23,7 @@ function riku_register_works_fields() {
     'position' => 'acf_after_title',
     'fields'   => array(
       // 一覧（トップ）と詳細の両方で使う
-      $field('num', '番号', 'text', array('instructions' => '例：NO.01（並び順は「順序」で決めます）')),
+      // 番号（NO.01 など）は「順序」から自動でつく（riku_work_num）
       $field('category_type', '区分（黄色の左側）', 'text', array('instructions' => '例：ケーススタディ')),
       $field('category_tool', '区分（黄色の右側）', 'text', array('instructions' => '例：WordPressオリジナルテーマ')),
       $field('short_title', 'トップ用の短いタイトル', 'text', array('instructions' => '空ならタイトルをそのまま使います')),

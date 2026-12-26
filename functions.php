@@ -102,6 +102,8 @@ function riku_meta_ogp() {
     }
     $type = 'article';
     $url  = get_permalink();
+  } elseif (is_post_type_archive('works')) {
+    $description = '村田陸の制作実績一覧。WordPressサイト・Webアプリ・バナーなど、これまでの制作物をまとめています。';
   } elseif (is_home() || is_archive()) {
     $description = 'RIKU MURATAのブログ。学習記録や制作の裏側を書いています。';
   }
@@ -162,7 +164,7 @@ function riku_register_works() {
       'edit_item'     => '制作実績を編集',
     ),
     'public'        => true,
-    'has_archive'   => false, // 一覧はトップページの WORKS で見せる
+    'has_archive'   => true, // 一覧は /works/（archive-works.php）。トップには代表の3件だけ出す
     'menu_position' => 5,
     'menu_icon'     => 'dashicons-portfolio',
     'supports'      => array('title', 'editor', 'thumbnail', 'page-attributes'),
@@ -172,3 +174,24 @@ function riku_register_works() {
   ));
 }
 add_action('init', 'riku_register_works');
+
+// 一覧ページ（/works/）のURLを使えるようにする
+// （URLのルールは保存されているので、テーマを更新したあと最初の1回だけ作り直す）
+function riku_flush_works_rewrite() {
+  if (get_option('riku_works_rewrite') === '1') {
+    return;
+  }
+  flush_rewrite_rules(false);
+  update_option('riku_works_rewrite', '1');
+}
+add_action('init', 'riku_flush_works_rewrite', 99);
+
+// 一覧ページは、「順序」の小さい順に全件出す
+function riku_works_archive_query($query) {
+  if (is_admin() || !$query->is_main_query() || !$query->is_post_type_archive('works')) {
+    return;
+  }
+  $query->set('posts_per_page', -1);
+  $query->set('orderby', array('menu_order' => 'ASC', 'date' => 'ASC'));
+}
+add_action('pre_get_posts', 'riku_works_archive_query');

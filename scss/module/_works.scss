@@ -97,6 +97,17 @@
   .works-links-sub {
     margin-top: 12px;
   }
+
+  // 一覧ページへのボタン
+  .works-more {
+    margin-top: 120px;
+    text-align: center;
+
+    .btn {
+      padding: 16px 32px;
+      font-size: 15px;
+    }
+  }
 }
 
 /*TB時の画面*/
@@ -140,6 +151,10 @@
 
     .works-title {
       font-size: 22px;
+    }
+
+    .works-more {
+      margin-top: 64px;
     }
   }
 }

@@ -18,7 +18,7 @@
         <!-- nav -->
         <nav class="gnav" id="global-nav" aria-label="メインメニュー">
           <ul class="gnav-list">
-            <li><a class="gnav-link" href="<?php echo esc_url(home_url('/#works')); ?>">WORKS</a></li>
+            <li><a class="gnav-link" href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">WORKS</a></li>
             <li><a class="gnav-link" href="<?php echo esc_url(home_url('/#about')); ?>">ABOUT</a></li>
             <li><a class="gnav-link" href="<?php echo esc_url(home_url('/#contact')); ?>">CONTACT</a></li>
             <li><a class="gnav-link" href="<?php echo esc_url(riku_blog_url()); ?>">BLOG</a></li>

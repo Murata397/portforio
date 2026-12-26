@@ -1,0 +1,120 @@
+// 制作実績のカードと一覧（/works/）
+
+/*PC時の画面*/
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 32px;
+}
+
+.work-card {
+  .work-card-link {
+    display: block;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-main);
+      transform: translateY(-4px);
+    }
+  }
+
+  // 画像（PCとスマホのモックアップ、またはバナーなどの作品画像）
+  .work-card-visual {
+    padding: 28px 28px 24px;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface-2);
+  }
+
+  // カードの中は小さいので、スマホの枠を細くする
+  .mockup {
+    padding-bottom: 24px;
+  }
+
+  .mockup-sp {
+    border-width: 4px;
+    border-radius: 16px;
+  }
+
+  // バナー・サムネイル
+  .works-image {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      // 作品なので切り取らずに全体を見せる
+      object-fit: contain;
+    }
+  }
+
+  .work-card-body {
+    padding: 24px 24px 28px;
+  }
+
+  .work-card-num {
+    color: var(--color-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  // 区分（黄色）
+  .work-card-category {
+    margin-top: 6px;
+    color: var(--color-main);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+
+    span {
+      margin: 0 8px;
+      color: var(--color-muted);
+    }
+  }
+
+  .work-card-title {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .work-card-text {
+    margin-top: 10px;
+    color: var(--color-sub);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/*SP時の画面*/
+@media screen and (max-width: 767px) {
+  .work-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .work-card {
+    .work-card-visual {
+      padding: 20px 20px 16px;
+    }
+
+    .mockup-sp {
+      border-radius: 12px;
+    }
+
+    .work-card-body {
+      padding: 20px 20px 24px;
+    }
+
+    .work-card-title {
+      font-size: 18px;
+    }
+  }
+}
